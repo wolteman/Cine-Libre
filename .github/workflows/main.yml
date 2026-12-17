@@ -31,10 +31,8 @@ jobs:
 
       - name: Setup Capacitor and add Android
         run: |
-          npm install @capacitor/core @capacitor/cli @capacitor/android
-          npx cap init "Cine Libre" "com.wolteman.cinelibre" --web-dir dist
-          npx cap add android
-          npx cap sync android
+                    npm install @capacitor/core @capacitor/cli @capacitor/android --legacy-peer-deps
+                    
 
       - name: Generate debug keystore and build APK
         run: |
