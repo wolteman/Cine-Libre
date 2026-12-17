@@ -36,7 +36,6 @@ jobs:
           npx --yes cap add android || true
           npx cap sync android
           ls -la 
-        run: |
           cd android
           keytool -genkeypair -v -keystore app/debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
           chmod +x gradlew
