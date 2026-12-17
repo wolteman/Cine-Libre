@@ -32,10 +32,12 @@ jobs:
       - name: Setup Capacitor and add Android
         run: |
           npm install @capacitor/core @capacitor/cli @capacitor/android --legacy-peer-deps
-          npx --yes cap init "Cine Libre" "com.wolteman.cinelibre" --web-dir dist || true
+          rm -f capacitor.config.ts
+          printf '{\n  "appId": "com.wolteman.cinelibre",\n  "appName": "Cine Libre",\n  "webDir": "dist"\n}\n' > capacitor.config.json
           npx --yes cap add android || true
           npx cap sync android
-          ls -la 
+          ls -la
+
           cd android
           keytool -genkeypair -v -keystore app/debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
           chmod +x gradlew
