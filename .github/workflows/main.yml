@@ -31,10 +31,11 @@ jobs:
 
       - name: Setup Capacitor and add Android
         run: |
-                    npm install @capacitor/core @capacitor/cli @capacitor/android --legacy-peer-deps
-                    
-
-      - name: Generate debug keystore and build APK
+          npm install @capacitor/core @capacitor/cli @capacitor/android --legacy-peer-deps
+          npx --yes cap init "Cine Libre" "com.wolteman.cinelibre" --web-dir dist || true
+          npx --yes cap add android || true
+          npx cap sync android
+          ls -la 
         run: |
           cd android
           keytool -genkeypair -v -keystore app/debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
