@@ -1,0 +1,6 @@
+{
+  "name": "LibreTV",
+  "description": "Plataforma gratuita de streaming con películas y series de dominio público, cine abierto y guía de estrenos.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
